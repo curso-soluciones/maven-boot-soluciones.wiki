@@ -1,0 +1,54 @@
+
+ 1.  Debemos a gregar las siguientes dependencias
+   
+   compile 'org.springframework.android:spring-android-rest-template:2.0.0.M2'
+    compile 'org.springframework.android:spring-android-core:1.0.1.RELEASE'
+    compile 'com.fasterxml.jackson.core:jackson-databind:2.5.2'
+    
+  2.   Despues de buildTyps agregamos:
+     packagingOptions {
+        exclude 'META-INF/ASL2.0'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/license.txt'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/notice.txt'
+    }
+    lintOptions {
+        //
+        abortOnError false
+    }:
+    
+    
+    Hacemos una tarea asincornica dentro de nuestra main activity como clase interna:
+        class TareaAsincronicaGetTodos extends AsyncTask<String, Integer, Integer>{
+
+        @Override
+        protected Integer doInBackground(String... strings) {
+          //No se ejecuta en el thread principal
+
+            return 0;
+        }
+        @Override
+        public void onPostExecute(Integer i){
+            try{
+                // se ejecuta en el thread principal
+        List<Cliente> clientes=  hacerGetTodos();
+
+
+                  System.out.println("Se ha activado el GET TODOS CORRECTAMENTE:");
+            }catch(Exception e){
+             System.out.println("algo anduvo mal <<<<<"+e.getMessage());
+            }
+        }
+
+        public List<Cliente> hacerInsercion() throws Exception{
+            String url="http://192.168.1.69:8080/tarjeta/bancomer/1";
+            String mensaje="vvv";
+             RestTemplate restTemplate=new RestTemplate();
+            restTemplate.getMessageConverters().add(new StringHttpMessageConverter());
+          return    mensaje=restTemplate.getForObject(url,String.class);
+
+
+        }
+    }
+    
